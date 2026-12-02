@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { NextPage } from 'next';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -56,6 +56,8 @@ const Checkout: NextPage = () => {
 	const { propertyId, checkIn, checkOut, guests } = router.query;
 	const [paymentMethod, setPaymentMethod] = useState<string>('CARD');
 	const [booked, setBooked] = useState<Booking | null>(null);
+	// One key per checkout visit: a double click or retry returns the same booking, not a second one
+	const idempotencyKey = useRef<string>();
 
 	const validQuery = typeof propertyId === 'string' && isYMD(checkIn) && isYMD(checkOut);
 	const guestsCount = Math.max(Number(guests) || 1, 1);
@@ -95,10 +97,18 @@ const Checkout: NextPage = () => {
 
 	/** HANDLERS **/
 	const payHandler = async () => {
+		idempotencyKey.current ??= crypto.randomUUID();
 		try {
 			const result = await bookAndPay({
 				variables: {
-					input: { propertyId, checkIn, checkOut, guestsCount, paymentMethod },
+					input: {
+						propertyId,
+						checkIn,
+						checkOut,
+						guestsCount,
+						paymentMethod,
+						idempotencyKey: idempotencyKey.current,
+					},
 				},
 			});
 			setBooked(result.data?.bookAndPay ?? null);
