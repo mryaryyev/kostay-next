@@ -82,7 +82,7 @@ const Checkout: NextPage = () => {
 	useEffect(() => {
 		// Checkout needs an account; the stay page already asks to log in before coming here.
 		if (router.isReady && !user?._id) router.replace('/account/join').then();
-	}, [router.isReady, user?._id]);
+	}, [router, router.isReady, user?._id]);
 
 	/** CHECKS **/
 	const nights = validQuery ? nightsBetween(checkIn as string, checkOut as string) : 0;
