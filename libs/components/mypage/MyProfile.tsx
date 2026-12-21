@@ -18,9 +18,6 @@ import TranslateIcon from '@mui/icons-material/Translate';
 import CloudUploadOutlinedIcon from '@mui/icons-material/CloudUploadOutlined';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import SaveOutlinedIcon from '@mui/icons-material/SaveOutlined';
-import SmsOutlinedIcon from '@mui/icons-material/SmsOutlined';
-import { Switch } from '@mui/material';
-import moment from 'moment';
 
 const BIO_LIMIT = 300;
 
@@ -28,7 +25,6 @@ const MyProfile: NextPage = ({ initialValues, ...props }: any) => {
 	const token = getJwtToken();
 	const user = useReactiveVar(userVar);
 	const [updateData, setUpdateData] = useState<MemberUpdate>(initialValues);
-	const [savingConsent, setSavingConsent] = useState(false);
 
 	/** APOLLO REQUESTS **/
 	const [updateMember] = useMutation(UPDATE_MEMBER);
@@ -116,23 +112,6 @@ const MyProfile: NextPage = ({ initialValues, ...props }: any) => {
 			sweetErrorHandling(err).then();
 		}
 	}, [updateData]);
-
-	// Booking texts: saved on its own as soon as it is switched, apart from the form above.
-	const smsConsentHandler = async (checked: boolean) => {
-		try {
-			if (!user._id) throw new Error(Messages.error2);
-			setSavingConsent(true);
-			const result = await updateMember({ variables: { input: { _id: user._id, memberSmsConsent: checked } } });
-			const jwtToken = result.data.updateMember?.accessToken;
-			await updateStorage({ jwtToken });
-			updateUserInfo(jwtToken);
-			await sweetMixinSuccessAlert(checked ? 'Booking texts turned on' : 'Booking texts turned off');
-		} catch (err: any) {
-			sweetErrorHandling(err).then();
-		} finally {
-			setSavingConsent(false);
-		}
-	};
 
 	const fullNameLength = updateData.memberFullName?.trim().length ?? 0;
 	const fullNameTooShort = fullNameLength > 0 && fullNameLength < 3;
@@ -288,36 +267,6 @@ const MyProfile: NextPage = ({ initialValues, ...props }: any) => {
 							</button>
 						</div>
 					</div>
-				</div>
-			</section>
-
-			<section className="sx-profile-card sx-consent-card">
-				<header className="sx-profile-head">
-					<h2>Text Messages</h2>
-				</header>
-				<div className="sx-consent-row">
-					<span className="sx-consent-icon">
-						<SmsOutlinedIcon aria-hidden="true" />
-					</span>
-					<div className="sx-consent-copy">
-						<strong id="sms-consent-label">Booking texts (SMS)</strong>
-						<p>
-							We text {user.memberPhone || 'your phone'} when a booking is confirmed or cancelled. Nothing
-							else, and you can turn it off at any time.
-						</p>
-						{user.memberSmsConsentAt && (
-							<small>
-								{user.memberSmsConsent ? 'Turned on' : 'Turned off'}{' '}
-								{moment(user.memberSmsConsentAt).format('YYYY.MM.DD HH:mm')}
-							</small>
-						)}
-					</div>
-					<Switch
-						checked={!!user.memberSmsConsent}
-						disabled={savingConsent || !user._id}
-						onChange={(e) => smsConsentHandler(e.target.checked)}
-						inputProps={{ 'aria-labelledby': 'sms-consent-label' }}
-					/>
 				</div>
 			</section>
 		</div>

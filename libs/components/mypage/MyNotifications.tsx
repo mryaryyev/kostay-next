@@ -23,6 +23,7 @@ import {
 	notificationAvatar,
 	notificationHref,
 } from '../common/notificationHelpers';
+import SmsConsent from './SmsConsent';
 
 const PAGE_LIMIT = 8;
 
@@ -123,6 +124,8 @@ const MyNotifications = () => {
 					Mark all as read
 				</button>
 			</header>
+
+			<SmsConsent />
 
 			<div className="sx-notifications-filters" role="tablist" aria-label="Filter notifications">
 				{filters.map((item) => (
