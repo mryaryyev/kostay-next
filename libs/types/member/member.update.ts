@@ -11,6 +11,8 @@ export interface MemberUpdate {
 	memberImage?: string;
 	memberAddress?: string;
 	memberDesc?: string;
+	// booking texts by SMS; the server records when it changes
+	memberSmsConsent?: boolean;
 	deletedAt?: Date;
 }
 
