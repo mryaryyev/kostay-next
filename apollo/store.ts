@@ -14,6 +14,7 @@ export const userVar = makeVar<CustomJwtPayload>({
 	memberImage: '',
 	memberAddress: '',
 	memberDesc: '',
+	memberSmsConsent: false,
 	memberProperties: 0,
 	memberRank: 0,
 	memberArticles: 0,

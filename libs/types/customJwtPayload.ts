@@ -11,6 +11,8 @@ export interface CustomJwtPayload extends JwtPayload {
 	memberImage?: string;
 	memberAddress?: string;
 	memberDesc?: string;
+	memberSmsConsent?: boolean;
+	memberSmsConsentAt?: string;
 	memberProperties: number;
 	memberRank: number;
 	memberArticles: number;

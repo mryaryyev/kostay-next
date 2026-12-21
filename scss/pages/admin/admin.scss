@@ -1482,3 +1482,13 @@ body.is-admin {
 		}
 	}
 }
+
+/* Admin → Messages: failure reason, cut to two lines (the full text is in the tooltip) */
+.msg-error {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	color: #b42318;
+	overflow-wrap: anywhere;
+}

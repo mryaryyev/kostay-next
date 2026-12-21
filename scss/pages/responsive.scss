@@ -1165,6 +1165,13 @@ body {
 		.sx-profile-head h3 {
 			font-size: 22px;
 		}
+		.sx-consent-row {
+			padding: 18px;
+			gap: 12px;
+		}
+		.sx-consent-icon {
+			display: none;
+		}
 		.sx-profile-photo {
 			flex-direction: column;
 			align-items: flex-start;

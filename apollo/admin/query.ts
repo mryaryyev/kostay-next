@@ -384,3 +384,37 @@ export const GET_AI_SEARCH_METRICS = gql`
 		}
 	}
 `;
+
+/**************************
+ *        MESSAGES        *
+ *************************/
+
+export const GET_MESSAGE_DELIVERIES_BY_ADMIN = gql`
+	query GetMessageDeliveriesByAdmin($input: MessageDeliveriesInquiry!) {
+		getMessageDeliveriesByAdmin(input: $input) {
+			list {
+				id
+				event
+				refId
+				recipientId
+				recipientNick
+				templateKey
+				phoneMasked
+				channel
+				status
+				attempts
+				retryable
+				nextAttemptAt
+				lastError
+				sentAt
+				deliveredAt
+				createdAt
+			}
+			total
+			statusCounter {
+				status
+				count
+			}
+		}
+	}
+`;

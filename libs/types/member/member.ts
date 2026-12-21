@@ -14,6 +14,8 @@ export interface Member {
 	memberImage?: string;
 	memberAddress?: string;
 	memberDesc?: string;
+	memberSmsConsent?: boolean;
+	memberSmsConsentAt?: Date;
 	memberProperties: number;
 	memberRank: number;
 	memberArticles: number;
