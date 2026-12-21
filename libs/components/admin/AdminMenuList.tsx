@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import {
 	CalendarCheck,
+	ChatText,
 	ChatsCircle,
 	House,
 	Megaphone,
@@ -59,7 +60,13 @@ const AdminMenuList = () => {
 				{ label: 'Inquiries', href: '/_admin/cs/inquiry', icon: <Tray />, count: waitingInquiries },
 			],
 		},
-		{ label: 'Insights', items: [{ label: 'AI search', href: '/_admin/ai-search', icon: <Sparkle /> }] },
+		{
+			label: 'Insights',
+			items: [
+				{ label: 'AI search', href: '/_admin/ai-search', icon: <Sparkle /> },
+				{ label: 'Messages', href: '/_admin/messages', icon: <ChatText /> },
+			],
+		},
 	];
 
 	const isActive = (href: string) =>
